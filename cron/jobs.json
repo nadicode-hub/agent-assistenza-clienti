@@ -1,0 +1,143 @@
+{
+  "jobs": [
+    {
+      "id": "a1c4e92b7d01",
+      "name": "Clienti in attesa da oltre 4 ore",
+      "prompt": "Controlla i canali di assistenza collegati (posta, helpdesk, WhatsApp) e l'elenco dei casi aperti in assistenza/casi-aperti.md, come dicono le skill diagnosi-e-risposta-l1 e reclami-garanzie-e-escalation. Trova ogni cliente che aspetta risposta da oltre 4 ore lavorative (o dalla soglia in assistenza/regole.md), prepara le bozze di risposta pronte da approvare e segnala i casi urgenti da passare al secondo livello. Rispondi con un messaggio breve e leggibile dal telefono. Se nessun canale è collegato o non ci sono casi registrati, dillo in una riga e indica cosa manca.",
+      "skills": [
+        "diagnosi-e-risposta-l1",
+        "reclami-garanzie-e-escalation"
+      ],
+      "skill": "diagnosi-e-risposta-l1",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 14 * * 1-5",
+        "display": "0 14 * * 1-5"
+      },
+      "schedule_display": "0 14 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:00:00.000000+01:00",
+      "next_run_at": "2026-12-02T14:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "b7e204f9a812",
+      "name": "Controllo ticket e reclami aperti",
+      "prompt": "Rivedi tutti i ticket, le richieste in garanzia, i resi e i reclami ancora aperti dalla settimana scorsa, come dice la skill reclami-garanzie-e-escalation. Separa: casi fermi in attesa di risposta nostra, casi in attesa del secondo livello o di un fornitore, casi in attesa del cliente da sollecitare. Prepara le bozze di aggiornamento per i clienti che aspettano da più di 2 giorni lavorativi, senza inviarle senza approvazione.",
+      "skills": [
+        "reclami-garanzie-e-escalation",
+        "diagnosi-e-risposta-l1"
+      ],
+      "skill": "reclami-garanzie-e-escalation",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * 1",
+        "display": "30 8 * * 1"
+      },
+      "schedule_display": "30 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:00:01.000000+01:00",
+      "next_run_at": "2026-12-07T08:30:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "c9f318a6e243",
+      "name": "Riepilogo settimanale problemi ricorrenti e cause",
+      "prompt": "Prepara il riepilogo settimanale della qualità dell'assistenza come dice la skill report-qualita-assistenza: numero di richieste ricevute e chiuse, tempi medi di prima risposta, casi rimasti oltre 4 ore senza risposta, i 3 problemi ricorrenti della settimana con la loro causa alla radice e una proposta concreta per risolverli a monte (manuale, prodotto, imballo o processo). Aggiorna assistenza/casi-risolti.md con eventuali soluzioni chiuse negli ultimi giorni.",
+      "skills": [
+        "report-qualita-assistenza",
+        "archivio-casi-risolti"
+      ],
+      "skill": "report-qualita-assistenza",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 16 * * 5",
+        "display": "0 16 * * 5"
+      },
+      "schedule_display": "0 16 * * 5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:00:02.000000+01:00",
+      "next_run_at": "2026-12-04T16:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    }
+  ],
+  "updated_at": "2026-12-01T09:00:03.000000+01:00"
+}

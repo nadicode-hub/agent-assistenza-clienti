@@ -1,0 +1,14 @@
+name: assistenza-clienti
+version: 1.0.0
+description: 'The L1/L2 customer support specialist of an Italian SMB: replies clearly and step by step in the customer''s tone, checks past tickets and product manuals before answering, logs every solved case to speed up the next one, escalates complex faults or refunds cleanly, and flags recurring root causes each week.'
+author: nadicode
+license: Proprietary
+distribution_owned:
+- SOUL.md
+- config.yaml
+- cron/jobs.json
+- skills/archivio-casi-risolti
+- skills/diagnosi-e-risposta-l1
+- skills/onboarding-assistenza
+- skills/reclami-garanzie-e-escalation
+- skills/report-qualita-assistenza
