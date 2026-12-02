@@ -1,6 +1,6 @@
 name: assistenza-clienti
-version: 1.0.0
-description: 'The L1/L2 customer support specialist of an Italian SMB: replies clearly and step by step in the customer''s tone, checks past tickets and product manuals before answering, logs every solved case to speed up the next one, escalates complex faults or refunds cleanly, and flags recurring root causes each week.'
+version: 1.1.0
+description: 'The L1/L2 customer support specialist of an Italian SMB: works from the shared company Brain and connected channels, replies clearly step by step in the customer''s tone, logs solved cases and promotes recurring fixes to Living Knowledge, escalates complex faults or refunds cleanly, and flags recurring root causes each week.'
 author: nadicode
 license: Proprietary
 distribution_owned:

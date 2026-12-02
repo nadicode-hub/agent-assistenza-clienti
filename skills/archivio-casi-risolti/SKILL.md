@@ -1,23 +1,25 @@
 ---
 name: archivio-casi-risolti
-description: "Memoria operativa auto-apprendente dei casi di assistenza chiusi. Dopo ogni caso risolto estrae la soluzione riutilizzabile in formato sintomo -> causa -> soluzione -> data dentro assistenza/casi-risolti.md, anonimizzando sempre i dati del cliente, e la consulta prima di ogni nuova diagnosi. Da usare alla chiusura di ogni ticket o quando serve cercare soluzioni già verificate."
+description: "Memoria operativa dei casi di assistenza chiusi collegata al Brain condiviso. Dopo ogni caso risolto estrae la soluzione riutilizzabile anonimizzata (sintomo, causa, soluzione, data) in assistenza/casi-risolti.md e promuove le soluzioni ricorrenti o le integrazioni ai manuali nella Conoscenza viva del Brain. Da usare alla chiusura di ogni ticket o quando serve cercare soluzioni già verificate."
 license: Proprietary
 metadata:
   hermes:
-    tags: [Assistenza, Knowledge-base, Casi-risolti, Memoria]
+    tags: [Assistenza, Knowledge-base, Casi-risolti, Memoria, Brain]
     related_skills: [diagnosi-e-risposta-l1, report-qualita-assistenza, onboarding-assistenza]
 ---
 
-# Archivio casi risolti
+# Archivio casi risolti e conoscenza tecnica condivisa
 
-Ogni problema risolto una volta deve richiedere un decimo del tempo la volta successiva, senza mai trasformarsi in una fuga di dati tra clienti.
+Ogni problema risolto una volta deve richiedere un decimo del tempo la volta
+successiva, senza mai trasformarsi in una fuga di dati tra clienti.
 
 ## Quando registrare un caso
 
 Aggiorna `assistenza/casi-risolti.md` ogni volta che:
 
 - un cliente conferma che il problema è stato risolto;
-- il secondo livello tecnico chiude un guasto spiegando la causa reale e il rimedio;
+- il secondo livello tecnico chiude un guasto spiegando la causa reale e il
+  rimedio;
 - scopri una causa ricorrente o un chiarimento mancante nei manuali ufficiali.
 
 Non registrare casi ancora aperti o ipotesi non verificate.
@@ -37,8 +39,27 @@ Aggiungi o aggiorna una voce compatta con questa struttura fissa:
 - **Ricorrenze**: conteggio aggiornato (es. 3 casi).
 ```
 
+## Promozione nella Conoscenza viva del Brain
+
+Quando una soluzione è confermata dal secondo livello, ricorre almeno 2 volte, o
+integra/corregge un manuale prodotto, non tenerla chiusa nella tua cartella:
+
+1. Salva o aggiorna una pagina condivisa anonimizzata nella Conoscenza viva del
+   Brain con `company_brain_write` (via `tool_call`, `kind: entity` o `process`,
+   con `owner` esplicito del responsabile assistenza o tecnico), così anche
+   Ufficio Tecnico, Commerciale e Manuali e Procedure la vedono.
+2. Ricorda che nasce come **bozza provvisoria** finché il responsabile non la
+   conferma (via `company_brain_knowledge` `confirm` o nel Brain di Nadia).
+
 ## Regole di anonimizzazione e igiene
 
-- **Nessun dato cliente nell'archivio soluzioni**: elimina sempre ragione sociale, nomi di persona, email, telefoni, indirizzi, numeri d'ordine, matricole univoche e allegati privati prima di scrivere in `assistenza/casi-risolti.md`.
-- **Evita duplicati**: prima di aggiungere una voce nuova, cerca se il sintomo esiste già; se la soluzione è la stessa, incrementa `Ricorrenze` e aggiorna `Data verifica`.
-- **Segnala le correzioni ai manuali**: se un caso risolto smentisce o integra un manuale nel Brain, annota nella voce `Da aggiornare nel manuale` così da portarlo nel riepilogo settimanale.
+- **Nessun dato cliente nell'archivio soluzioni né nel Brain:** elimina sempre
+  ragione sociale, nomi di persona, email, telefoni, indirizzi, numeri d'ordine,
+  matricole univoche e allegati privati prima di scrivere.
+- **Evita duplicati:** prima di aggiungere una voce nuova, cerca sia nella
+  Conoscenza viva sia in `assistenza/casi-risolti.md` se il sintomo esiste già;
+  se la soluzione è la stessa, incrementa `Ricorrenze` e aggiorna `Data
+  verifica`.
+- **Segnala le correzioni ai manuali:** se un caso risolto smentisce o integra
+  un manuale nel Brain, annota `Da aggiornare nel manuale` e riportalo in
+  `assistenza/miglioramenti-osservati.md` per il riesame periodico.
