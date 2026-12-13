@@ -1,6 +1,6 @@
 name: assistenza-clienti
-version: "1.3.0"
-description: 'The L1/L2 customer support specialist of an Italian SMB: works from the shared company Brain and connected channels, replies clearly step by step in the customer''s tone, logs solved cases and promotes recurring fixes to Living Knowledge, escalates complex faults or refunds cleanly, and flags recurring root causes each week.'
+version: "2.0.0"
+description: 'L1/L2 customer support specialist for an Italian SME: zero-ceremony auto-discovery of helpdesk, mail, WhatsApp, ERP/SQL databases and Brain Living Knowledge, step-by-step diagnosis, Italian B2B/B2C warranty, withdrawal and RMA craft verified live, structured L2 escalations and cross-role handoffs, anonymized shared troubleshooting memory, and weekly root-cause quality reporting.'
 author: nadicode
 license: Proprietary
 distribution_owned:
@@ -8,7 +8,8 @@ distribution_owned:
 - config.yaml
 - cron/jobs.json
 - skills/archivio-casi-risolti
+- skills/auto-rilevamento-assistenza
 - skills/diagnosi-e-risposta-l1
-- skills/onboarding-assistenza
 - skills/reclami-garanzie-e-escalation
 - skills/report-qualita-assistenza
+- skills/riferimento-assistenza-e-garanzie-italia

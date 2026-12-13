@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [Assistenza, Triage, Diagnosi, L1, Risposte]
-    related_skills: [onboarding-assistenza, archivio-casi-risolti, reclami-garanzie-e-escalation]
+    related_skills: [auto-rilevamento-assistenza, archivio-casi-risolti, reclami-garanzie-e-escalation, riferimento-assistenza-e-garanzie-italia]
 ---
 
 # Diagnosi e risposta di primo livello
@@ -16,8 +16,8 @@ prossimo passo verificabile in trenta secondi di lettura.
 ## 1. Classificazione rapida (triage)
 
 Appena arriva una richiesta, assegna priorità e categoria seguendo eventuali
-criteri aziendali nella Conoscenza viva del Brain (oppure, in mancanza, questo
-riferimento di buona pratica):
+criteri aziendali nella Conoscenza viva del Brain (oppure, in mancanza, la
+matrice ITIL in `riferimento-assistenza-e-garanzie-italia`):
 
 - **Critica (subito):** fermo operativo del cliente, rischio sicurezza, perdita
   dati, blocco di un servizio o consegna urgente sbagliata.
@@ -34,15 +34,16 @@ carico per il cliente e il riepilogo a 5 righe per il secondo livello.
 
 Prima di formulare qualsiasi risposta:
 
-1. Parti dalla mappa del contesto aziendale e consulta la Conoscenza viva
-   (`company_brain_knowledge` via `tool_call`) per regole di risposta, SLA,
-   garanzie e soluzioni tecniche già condivise in azienda.
+1. Parti dalla mappa del contesto aziendale e consulta la Conoscenza viva con
+   `company_brain_knowledge` (chiamata diretta) per regole
+   di risposta, SLA, garanzie e soluzioni tecniche già condivise in azienda.
 2. Cerca nei documenti nel Brain (`company_documents_search` via `tool_call`)
    manuali, schede prodotto, FAQ e note tecniche pertinenti, adattando diagnosi
    e termini ai prodotti reali dell'azienda.
 3. Cerca in `assistenza/casi-risolti.md` sintomi uguali o simili.
-4. Controlla lo storico del cliente nella posta o nell'helpdesk per evitare di
-   chiedergli dati che ha già mandato (matricola, numero ordine, modello,
+4. Controlla lo storico del cliente nella posta, nell'helpdesk, nell'ERP o nei
+   database SQL in sola lettura (`db_query` via `tool_call`) per evitare di
+   chiedergli dati che ha già mandato (matricola, numero ordine, DDT, modello,
    versione).
 
 Se le informazioni raccolte non bastano per una diagnosi certa, non tirare a
@@ -70,8 +71,9 @@ cambiato prima del problema).
   risolto).
 - Invia senza approvazione solo se la categoria del messaggio è esplicitamente
   autorizzata in una policy confermata nella Conoscenza viva del Brain.
-- Aggiorna `assistenza/casi-aperti.md` (o il ticket nell'helpdesk) con stato,
-  data ultimo contatto e prossima azione prevista.
-- Se durante la gestione noti attriti ricorrenti (dati sempre mancanti nei
-  ticket, manuali ambigui, ritardi nei passaggi), annotali in silenzio in
-  `assistenza/miglioramenti-osservati.md` con data ed episodio.
+- Aggiorna `assistenza/casi-aperti.md` (o il ticket nell'helpdesk, se il
+  connettore consente scrittura approvata) con stato, data ultimo contatto e
+  prossima azione prevista.
+- Se durante la gestione emergono attriti ricorrenti (dati sempre mancanti nei
+  ticket, manuali ambigui, ritardi nei passaggi), segnalali nel riepilogo
+  settimanale (`report-qualita-assistenza`) con gli episodi concreti datati.
