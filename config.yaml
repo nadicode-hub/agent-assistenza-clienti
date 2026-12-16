@@ -8,9 +8,9 @@ model:
   default: anthropic/claude-haiku-5.5
 fallback_providers:
 - provider: nadicode-api
-  model: openai/gpt-6.2-sol
+  model: anthropic/claude-sonnet-5.5
 - provider: nadicode-api
   model: google/gemini-4-neon
 agent:
-  reasoning_effort: medium
+  reasoning_effort: low
   max_turns: 200
